@@ -1,0 +1,5 @@
+import '../entities/chat_message_entity.dart';
+
+abstract class ChatbotRepository {
+  Future<ChatMessageEntity> sendMessage(String userMessage);
+}

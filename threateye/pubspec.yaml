@@ -1,0 +1,27 @@
+name: threateye
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0-162.1.beta
+
+dependencies:
+ 
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^8.1.6
+  get_it: ^8.0.2
+  dio: ^5.7.0
+  flutter_secure_storage: ^9.2.2
+  equatable: ^2.0.5
+  connectivity_plus: ^6.1.0
+  flutter_local_notifications: ^18.0.1
+  logger: ^2.4.0
+  shared_preferences: ^2.3.3
+  dartz: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0

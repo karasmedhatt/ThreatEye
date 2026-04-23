@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:threateye/config/router/route_names.dart';
+import 'package:threateye/config/theme/app_theme.dart';
+import 'config/router/app_router.dart';
+import 'injection_container.dart' as di;
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarColor: Color(0xFF0A0E1A),
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
+
+  // Initialize dependency injection
+  await di.init();
+
+  runApp(const ThreatPulseApp());
+}
+
+class ThreatPulseApp extends StatelessWidget {
+  const ThreatPulseApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'ThreatPulse',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.darkTheme,
+      onGenerateRoute: AppRouter.onGenerateRoute,
+      initialRoute: RouteNames.splash,
+    );
+  }
+}
