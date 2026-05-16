@@ -17,94 +17,132 @@ class NotificationsPage extends StatelessWidget {
           NotificationsRepositoryImpl(),
         ),
       )..loadNotifications(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Notifications'),
-        ),
-        body: BlocBuilder<NotificationsCubit, NotificationsState>(
-          builder: (context, state) {
-            if (state is NotificationsLoading) {
+      child: BlocBuilder<NotificationsCubit, NotificationsState>(
+        builder: (context, state) {
+          if (state is NotificationsLoading) {
+            return const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 12),
+                  Text('Loading notifications...'),
+                ],
+              ),
+            );
+          } else if (state is NotificationsLoaded) {
+            if (state.notifications.isEmpty) {
               return const Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 12),
-                    Text('Loading notifications...'),
+                    Icon(Icons.notifications_none,
+                        size: 64, color: Colors.grey),
+                    SizedBox(height: 16),
+                    Text(
+                      'No notifications',
+                      style: TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w600),
+                    ),
+                    SizedBox(height: 6),
+                    Text(
+                      'You\'re all caught up.',
+                      style: TextStyle(color: Colors.grey),
+                    ),
                   ],
                 ),
               );
-            } else if (state is NotificationsLoaded) {
-              if (state.notifications.isEmpty) {
-                return const Center(
-                  child: Text('No notifications found.'),
-                );
-              }
-              return ListView.builder(
-                itemCount: state.notifications.length,
-                itemBuilder: (context, index) {
-                  final notification = state.notifications[index];
-                  final isAlert = notification.type == 'Alert';
-                  return Card(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    child: ListTile(
-                      onTap: () {
-                        Navigator.pushNamed(context, RouteNames.alerts);
-                      },
-                      leading: Icon(
-                        isAlert
-                            ? Icons.warning_amber_rounded
-                            : Icons.info_outline,
-                        color: isAlert ? Colors.orange : Colors.blueGrey,
-                      ),
-                      title: Text(notification.title),
-                      subtitle: Text(notification.message),
-                      trailing: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            notification.time,
-                            style: const TextStyle(fontSize: 11),
-                          ),
-                          const SizedBox(height: 4),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: isAlert
-                                  ? Colors.orange.withOpacity(0.15)
-                                  : Colors.blueGrey.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              notification.type,
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w600,
-                                color: isAlert ? Colors.orange : Colors.blueGrey,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              );
-            } else if (state is NotificationsError) {
-              return const Center(
-                child: Text('Something went wrong. Please try again.'),
-              );
             }
-            return const SizedBox.shrink();
-          },
-        ),
+            return ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              itemCount: state.notifications.length,
+              itemBuilder: (context, index) {
+                final notification = state.notifications[index];
+                final isAlert = notification.type == 'Alert';
+                final color = isAlert ? Colors.orange : Colors.blueGrey;
+                final icon = isAlert
+                    ? Icons.warning_amber_rounded
+                    : Icons.notifications_active;
+
+                return Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 5,
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 6),
+                    onTap: () {
+                      if (isAlert) {
+                        Navigator.pushNamed(context, RouteNames.alerts);
+                      }
+                    },
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: color.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(icon, color: color, size: 20),
+                    ),
+                    title: Text(
+                      notification.title,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 14),
+                    ),
+                    subtitle: Text(
+                      notification.message,
+                      style: const TextStyle(fontSize: 12),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          notification.time,
+                          style: const TextStyle(fontSize: 11),
+                        ),
+                        const SizedBox(height: 4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: color.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            notification.type,
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: color,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            );
+          } else if (state is NotificationsError) {
+            return const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.error_outline, size: 48, color: Colors.red),
+                  SizedBox(height: 12),
+                  Text('Something went wrong. Please try again.'),
+                ],
+              ),
+            );
+          }
+          return const SizedBox.shrink();
+        },
       ),
     );
   }

@@ -3,7 +3,7 @@ class AppConstants {
   AppConstants._();
 
   // App metadata
-  static const String appName = 'ThreatPulse';
+  static const String appName = 'CypherGuard';
   static const String appVersion = '1.0.0';
 
   // Splash screen duration (milliseconds)
@@ -24,7 +24,7 @@ class AppConstants {
   static const String keyUserData = 'user_data';
 
   // Mock admin credentials (Phase 2 — auth mock)
-  static const String mockAdminEmail = 'admin@threatpulse.io';
+  static const String mockAdminEmail = 'admin@cypherguard.io';
   static const String mockAdminPassword = 'Admin@1234';
 
   // Severity levels

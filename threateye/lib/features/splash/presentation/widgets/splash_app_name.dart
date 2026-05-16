@@ -10,7 +10,7 @@ class SplashAppName extends StatelessWidget {
       text: const TextSpan(
         children: [
           TextSpan(
-            text: 'Threat',
+            text: 'Cypher',
             style: TextStyle(
               fontSize: 34,
               fontWeight: FontWeight.w800,
@@ -18,7 +18,7 @@ class SplashAppName extends StatelessWidget {
             ),
           ),
           TextSpan(
-            text: 'Pulse',
+            text: 'Guard',
             style: TextStyle(
               fontSize: 34,
               fontWeight: FontWeight.w800,

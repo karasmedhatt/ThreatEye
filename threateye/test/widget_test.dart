@@ -4,6 +4,6 @@ import 'package:threateye/main.dart';
 
 void main() {
   testWidgets('App smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const ThreatPulseApp());
+    await tester.pumpWidget(const CypherGuardApp());
   });
 }

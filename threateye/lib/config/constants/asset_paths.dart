@@ -9,7 +9,6 @@ class AssetPaths {
   static const String appLogoIcon = '$_imagesBase/app_logo_icon.png';
   static const String splashBackground = '$_imagesBase/splash_bg.png';
 
-  // Animations (Lottie — future use)
   static const String _animationsBase = 'assets/animations';
   static const String loadingAnimation = '$_animationsBase/loading.json';
   static const String successAnimation = '$_animationsBase/success.json';

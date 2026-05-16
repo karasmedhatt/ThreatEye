@@ -14,33 +14,68 @@ class LoginPage extends StatelessWidget {
       child: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthAuthenticated) {
-            Navigator.pushReplacementNamed(context, RouteNames.dashboard);
+            Navigator.pushReplacementNamed(context, RouteNames.main);
           }
         },
         child: Scaffold(
-          appBar: AppBar(title: const Text('ThreatEye — Login')),
           body: Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.security, size: 72, color: Colors.blueAccent),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'ThreatEye',
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                  Icon(
+                    Icons.security,
+                    size: 72,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(height: 20),
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Cypher',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
+                              ?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface,
+                          ),
+                        ),
+                        TextSpan(
+                          text: 'Guard',
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
+                              ?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .primary,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
+                  Text(
                     'Cybersecurity Monitoring Platform',
-                    style: TextStyle(fontSize: 13, color: Colors.grey),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withOpacity(0.5),
+                        ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 5),
                     decoration: BoxDecoration(
-                      color: Colors.orange.withOpacity(0.15),
+                      color: Colors.orange.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: Colors.orange.shade300),
                     ),
@@ -53,7 +88,7 @@ class LoginPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 52),
                   BlocBuilder<AuthCubit, AuthState>(
                     builder: (context, state) {
                       if (state is AuthLoading) {
@@ -66,7 +101,10 @@ class LoginPage extends StatelessWidget {
                             context.read<AuthCubit>().login();
                           },
                           icon: const Icon(Icons.login),
-                          label: const Text('Login to Dashboard'),
+                          label: const Text('Enter Dashboard'),
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                          ),
                         ),
                       );
                     },

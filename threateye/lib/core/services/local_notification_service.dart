@@ -11,8 +11,8 @@ class LocalNotificationService {
 
   static const AndroidNotificationChannel _androidChannel =
       AndroidNotificationChannel(
-    'threatpulse_alerts',
-    'ThreatPulse Alerts',
+    'cypherguard_alerts',
+    'CypherGuard Alerts',
     description: 'Cyber attack alert notifications',
     importance: Importance.high,
     playSound: true,
@@ -49,8 +49,8 @@ class LocalNotificationService {
     required String body,
   }) async {
     const androidDetails = AndroidNotificationDetails(
-      'threatpulse_alerts',
-      'ThreatPulse Alerts',
+      'cypherguard_alerts',
+      'CypherGuard Alerts',
       channelDescription: 'Cyber attack alert notifications',
       importance: Importance.high,
       priority: Priority.high,

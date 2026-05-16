@@ -1,5 +1,5 @@
 name: threateye
-description: "A new Flutter project."
+description: "CypherGuard — Cybersecurity Monitoring Platform (Demo)"
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -25,3 +25,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

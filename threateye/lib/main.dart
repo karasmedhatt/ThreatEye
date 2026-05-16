@@ -25,16 +25,16 @@ void main() async {
   // Initialize dependency injection
   await di.init();
 
-  runApp(const ThreatPulseApp());
+  runApp(const CypherGuardApp());
 }
 
-class ThreatPulseApp extends StatelessWidget {
-  const ThreatPulseApp({super.key});
+class CypherGuardApp extends StatelessWidget {
+  const CypherGuardApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ThreatPulse',
+      title: 'CypherGuard',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       onGenerateRoute: AppRouter.onGenerateRoute,
