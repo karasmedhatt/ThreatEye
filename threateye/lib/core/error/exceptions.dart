@@ -10,8 +10,19 @@ abstract class AppException implements Exception {
 }
 
 /// Thrown when a server/API request fails.
+///
+/// [errorCode] carries the machine-readable code from the API envelope
+/// (e.g. `AUTH_INVALID`, `RATE_LIMITED`, `ACCOUNT_LOCKED`).
+/// Use it to distinguish errors that share the same HTTP status code.
 class ServerException extends AppException {
-  const ServerException({required super.message, super.statusCode});
+  /// Machine-readable code from `error.code` in the API response body.
+  final String? errorCode;
+
+  const ServerException({
+    required super.message,
+    super.statusCode,
+    this.errorCode,
+  });
 }
 
 /// Thrown when there is no internet connection.
@@ -21,17 +32,20 @@ class NetworkException extends AppException {
 
 /// Thrown when authentication fails or token is invalid.
 class UnauthorizedException extends AppException {
-  const UnauthorizedException({super.message = 'Unauthorized. Please log in again.'});
+  const UnauthorizedException(
+      {super.message = 'Unauthorized. Please log in again.'});
 }
 
 /// Thrown when the requested resource is not found.
 class NotFoundException extends AppException {
-  const NotFoundException({super.message = 'The requested resource was not found.'});
+  const NotFoundException(
+      {super.message = 'The requested resource was not found.'});
 }
 
 /// Thrown when the local cache read/write fails.
 class CacheException extends AppException {
-  const CacheException({super.message = 'Local cache error.', super.statusCode});
+  const CacheException(
+      {super.message = 'Local cache error.', super.statusCode});
 }
 
 /// Thrown when input validation fails locally.

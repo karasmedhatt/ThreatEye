@@ -6,6 +6,12 @@ class AttackAlertEntity {
   final String time;
   final String sourceIp;
 
+  /// Optional: human-readable description of the alert (from API `description`).
+  final String? description;
+
+  /// Optional: destination / target IP address (from API `dst_ip`).
+  final String? targetIp;
+
   AttackAlertEntity({
     required this.id,
     required this.attackType,
@@ -13,5 +19,7 @@ class AttackAlertEntity {
     required this.status,
     required this.time,
     required this.sourceIp,
+    this.description,
+    this.targetIp,
   });
 }

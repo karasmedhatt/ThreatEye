@@ -5,15 +5,15 @@ import 'dashboard_state.dart';
 class DashboardCubit extends Cubit<DashboardState> {
   final GetDashboardSummaryUseCase getDashboardSummaryUseCase;
 
-  DashboardCubit({required this.getDashboardSummaryUseCase}) : super(DashboardInitial());
+  DashboardCubit({required this.getDashboardSummaryUseCase})
+      : super(DashboardInitial());
 
   Future<void> loadDashboard() async {
     emit(DashboardLoading());
-    try {
-      final summary = await getDashboardSummaryUseCase();
-      emit(DashboardLoaded(summary));
-    } catch (e) {
-      emit(DashboardError(e.toString()));
-    }
+    final result = await getDashboardSummaryUseCase();
+    result.fold(
+      (failure) => emit(DashboardError(failure.message)),
+      (summary) => emit(DashboardLoaded(summary)),
+    );
   }
 }

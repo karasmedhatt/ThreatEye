@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:threateye/config/router/route_names.dart';
 import 'package:threateye/config/theme/app_theme.dart';
+import 'package:threateye/core/services/navigation_service.dart';
 import 'config/router/app_router.dart';
 import 'injection_container.dart' as di;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // تهيئة فايربيس يجب أن تحدث هنا، قبل أي شيء آخر
+  //cd threateyeawait Firebase.initializeApp();
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -22,7 +27,6 @@ void main() async {
     ),
   );
 
-  // Initialize dependency injection
   await di.init();
 
   runApp(const CypherGuardApp());
@@ -37,6 +41,7 @@ class CypherGuardApp extends StatelessWidget {
       title: 'CypherGuard',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
+      navigatorKey: NavigationService.navigatorKey,
       onGenerateRoute: AppRouter.onGenerateRoute,
       initialRoute: RouteNames.splash,
     );

@@ -1,20 +1,40 @@
-abstract class AuthState {}
+import 'package:equatable/equatable.dart';
 
-/// الحالة الابتدائية
-class AuthInitial extends AuthState {}
+abstract class AuthState extends Equatable {
+  const AuthState();
 
-/// أثناء التحميل (مثلاً وقت تسجيل الدخول)
-class AuthLoading extends AuthState {}
+  @override
+  List<Object?> get props => [];
+}
 
-/// المستخدم مسجل دخول
-class AuthAuthenticated extends AuthState {}
+class AuthInitial extends AuthState {
+  const AuthInitial();
+}
 
-/// المستخدم مش مسجل دخول
-class AuthUnauthenticated extends AuthState {}
+class AuthLoading extends AuthState {
+  const AuthLoading();
+}
 
-/// في حالة وجود خطأ
+/// User is authenticated. Carries the [role] returned by the API
+/// (e.g. "analyst", "admin") so the UI can display it.
+class AuthAuthenticated extends AuthState {
+  final String role;
+
+  const AuthAuthenticated({this.role = 'analyst'});
+
+  @override
+  List<Object?> get props => [role];
+}
+
+class AuthUnauthenticated extends AuthState {
+  const AuthUnauthenticated();
+}
+
 class AuthError extends AuthState {
   final String message;
 
-  AuthError(this.message);
+  const AuthError(this.message);
+
+  @override
+  List<Object?> get props => [message];
 }

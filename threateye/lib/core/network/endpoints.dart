@@ -1,31 +1,23 @@
-/// API endpoint paths.
-/// Append these to [ApiConstants.baseUrl] when building requests.
 class Endpoints {
   Endpoints._();
 
-  // Auth
-  static const String login = '/auth/login';
-  static const String logout = '/auth/logout';
-  static const String refreshToken = '/auth/refresh';
+  static const String login = '/v1/mobile/auth';
+  static const String refreshToken = '/v1/mobile/auth/refresh';
+  static const String logout = '/v1/mobile/auth/logout';
 
-  // Dashboard
-  static const String dashboardStats = '/dashboard/stats';
-  static const String systemStatus = '/dashboard/status';
+  static const String dashboardSummary = '/v1/mobile/dashboard/summary';
+  static const String alerts = '/v1/mobile/alerts';
 
-  // Alerts
-  static const String alerts = '/alerts';
-  static String alertById(String id) => '/alerts/$id';
-  static const String resolveAlert = '/alerts/resolve';
-  static const String blockIp = '/alerts/block-ip';
+  static String alertById(String id) => '/v1/mobile/alerts/$id';
 
-  // Notifications
-  static const String notifications = '/notifications';
-  static const String markNotificationRead = '/notifications/read';
+  static const String firewall = '/v1/mobile/firewall';
+  static const String firewallBlock = '/v1/mobile/firewall/block';
+  static String firewallUnblock(String ip) => '/v1/mobile/firewall/block/$ip';
+  static const String submitDecision = '/v1/mobile/decision';
+  static const String decisions = '/v1/mobile/decisions';
+  static const String reports = '/v1/mobile/reports';
+  static const String reportSummary = '/v1/mobile/reports/summary';
 
-  // Reports
-  static const String reports = '/reports';
-  static const String reportSummary = '/reports/summary';
-
-  // Chatbot
-  static const String chatbotMessage = '/chatbot/message';
+  static const String notifications = '/v1/mobile/notifications';
+  static const String markNotificationRead = '/v1/mobile/notifications/read';
 }

@@ -1,38 +1,114 @@
+import 'package:dartz/dartz.dart';
+import 'package:threateye/core/error/exceptions.dart';
+import 'package:threateye/core/error/failures.dart';
+import 'package:threateye/core/network/paginated_response.dart';
 import '../../domain/entities/attack_alert_entity.dart';
 import '../../domain/repositories/alerts_repository.dart';
+import '../datasources/alerts_remote_data_source.dart';
 import '../models/attack_alert_model.dart';
 
 class AlertsRepositoryImpl implements AlertsRepository {
-  @override
-  Future<List<AttackAlertEntity>> getAlerts() async {
-    // Simulate network delay
-    await Future.delayed(const Duration(seconds: 1));
+  final AlertsRemoteDataSource _dataSource;
 
-    return [
-      AttackAlertModel(
-        id: '1',
-        attackType: 'DDoS Attack',
-        severity: 'Critical',
-        status: 'Active',
-        time: '10:05 AM',
-        sourceIp: '192.168.1.105',
-      ),
-      AttackAlertModel(
-        id: '2',
-        attackType: 'Unauthorized Access',
-        severity: 'High',
-        status: 'Investigating',
-        time: '09:30 AM',
-        sourceIp: '10.0.0.52',
-      ),
-      AttackAlertModel(
-        id: '3',
-        attackType: 'Malware Detected',
-        severity: 'Medium',
-        status: 'Resolved',
-        time: '08:15 AM',
-        sourceIp: '172.16.0.8',
-      ),
-    ];
+  const AlertsRepositoryImpl(this._dataSource);
+
+  // ── getAlerts ──────────────────────────────────────────────────────────────
+
+  @override
+  Future<Either<Failure, PaginatedResponse<AttackAlertEntity>>> getAlerts({
+    String? severity,
+    String? status,
+    String? cursor,
+  }) async {
+    try {
+      final page = await _dataSource.getAlerts(
+        severity: severity,
+        status:   status,
+        cursor:   cursor,
+      );
+      // Up-cast: PaginatedResponse<AttackAlertModel> → <AttackAlertEntity>
+      final entityPage = PaginatedResponse<AttackAlertEntity>(
+        items:   page.items,
+        cursor:  page.cursor,
+        hasNext: page.hasNext,
+      );
+      return Right(entityPage);
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(message: e.message));
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(message: e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(
+        message:    e.message,
+        statusCode: e.statusCode,
+        errorCode:  e.errorCode,
+      ));
+    } catch (e) {
+      return Left(UnexpectedFailure(message: e.toString()));
+    }
   }
+
+  // ── getAlertById ───────────────────────────────────────────────────────────
+
+  @override
+  Future<Either<Failure, AttackAlertEntity>> getAlertById(String id) async {
+    try {
+      final model = await _dataSource.getAlertById(id);
+      return Right(model);
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(message: e.message));
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(message: e.message));
+    } on NotFoundException {
+      // 404 → surface as NotFoundFailure so Cubit can show specific UI
+      return const Left(NotFoundFailure(
+        message: 'This alert no longer exists.',
+      ));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(
+        message:    e.message,
+        statusCode: e.statusCode,
+        errorCode:  e.errorCode,
+      ));
+    } catch (e) {
+      return Left(UnexpectedFailure(message: e.toString()));
+    }
+  }
+
+  // ── updateAlertStatus ──────────────────────────────────────────────────────
+
+  @override
+  Future<Either<Failure, AttackAlertEntity>> updateAlertStatus(
+    String id,
+    String status,
+  ) async {
+    try {
+      final model = await _dataSource.updateAlertStatus(id, status);
+      return Right(model);
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(message: e.message));
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(message: e.message));
+    } on NotFoundException {
+      return const Left(NotFoundFailure(
+        message: 'Alert not found. It may have been deleted.',
+      ));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(
+        message:    e.message,
+        statusCode: e.statusCode,
+        errorCode:  e.errorCode,
+      ));
+    } catch (e) {
+      return Left(UnexpectedFailure(message: e.toString()));
+    }
+  }
+
+  // ── private helper ─────────────────────────────────────────────────────────
+
+  /// Converts an [AttackAlertModel] (from the data layer) into the domain
+  /// [AttackAlertEntity] type without losing any fields.
+  // ignore: unused_element
+  AttackAlertEntity _toEntity(AttackAlertModel m) => m; // model IS-A entity
 }
+
