@@ -39,6 +39,7 @@ import 'package:threateye/features/firewall/domain/usecases/get_blocked_ips_usec
 import 'package:threateye/features/firewall/domain/usecases/unblock_ip_usecase.dart';
 import 'package:threateye/features/firewall/presentation/manager/firewall_cubit.dart';
 // ── Phase 5 ────────────────────────────────────────────────────────────────────
+<<<<<<< HEAD
 // Notifications feature (data source, repositories, use cases, cubits)
 import 'package:threateye/features/notifications/data/datasources/notification_remote_data_source.dart';
 import 'package:threateye/features/notifications/data/repositories/notification_repository_impl.dart';
@@ -49,6 +50,11 @@ import 'package:threateye/features/notifications/domain/usecases/get_notificatio
 import 'package:threateye/features/notifications/domain/usecases/register_device_usecase.dart';
 import 'package:threateye/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:threateye/features/notifications/presentation/manager/notification_cubit.dart';
+=======
+
+
+
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 
 /// Global service locator.
 final GetIt sl = GetIt.instance;
@@ -233,6 +239,7 @@ Future<void> init() async {
     () => WebSocketManagerService(sl<SecureStorageService>()),
   );
 
+<<<<<<< HEAD
   // ── 26. Notifications: shared data source ────────────────────────────────
   // Single lazy singleton shared by both the device-registration pipeline
   // (NotificationRepository) and the fetch-notifications pipeline
@@ -269,6 +276,8 @@ Future<void> init() async {
     ),
   );
 
+=======
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
   // ══════════════════════════════════════════════════════════════════════════
   // Phase 6 — Production Hardening
   // ══════════════════════════════════════════════════════════════════════════

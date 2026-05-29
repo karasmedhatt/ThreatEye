@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
 import 'package:threateye/config/constants/api_constants.dart';
 import 'package:threateye/core/services/secure_storage_service.dart';
 import 'package:threateye/features/splash/presentation/widgets/splash_background_painter.dart';
 import 'package:threateye/injection_container.dart';
+=======
+import 'package:threateye/features/splash/presentation/widgets/splash_background_painter.dart';
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 import '../../../../config/constants/app_constants.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../config/theme/app_colors.dart';
@@ -65,6 +69,7 @@ class _SplashPageState extends State<SplashPage>
     });
   }
 
+<<<<<<< HEAD
   Future<void> _navigate() async {
     await Future.delayed(
       const Duration(milliseconds: AppConstants.splashDurationMs),
@@ -81,6 +86,16 @@ class _SplashPageState extends State<SplashPage>
     } else {
       Navigator.pushReplacementNamed(context, RouteNames.login);
     }
+=======
+  void _navigate() {
+    Future.delayed(
+      const Duration(milliseconds: AppConstants.splashDurationMs),
+      () {
+        if (!mounted) return;
+        Navigator.pushReplacementNamed(context, RouteNames.login);
+      },
+    );
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
   }
 
   @override

@@ -8,6 +8,7 @@ class NotificationModel extends NotificationEntity {
     required super.time,
     required super.type,
   });
+<<<<<<< HEAD
 
   /// Deserialises a JSON map from the backend into a [NotificationModel].
   ///
@@ -22,4 +23,6 @@ class NotificationModel extends NotificationEntity {
       type:    (json['type']    ?? json['category']   ?? 'System').toString(),
     );
   }
+=======
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 }

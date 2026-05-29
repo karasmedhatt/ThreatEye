@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+<<<<<<< HEAD
+=======
+import '../../config/theme/app_colors.dart';
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 import '../../config/theme/app_spacing.dart';
 import '../../config/theme/app_text_styles.dart';
 import '../utils/app_enums.dart';

@@ -57,5 +57,10 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+<<<<<<< HEAD
+=======
+    <orderEntry type="library" name="Dart SDK" level="project" />
+    <orderEntry type="library" name="Dart Packages" level="project" />
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
   </component>
 </module>

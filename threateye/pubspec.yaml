@@ -20,6 +20,7 @@ dependencies:
   logger: ^2.4.0
   shared_preferences: ^2.3.3
   dartz: ^0.10.1
+<<<<<<< HEAD
   # ── Phase 5: Real-Time ───────────────────────────────────────────────────────
   web_socket_channel: ^3.0.1
   # ── Phase 6: Production Hardening ─────────────────────────────────────────
@@ -27,6 +28,14 @@ dependencies:
   # firebase_core and firebase_messaging removed (Sprint 2).
   # Push notifications are handled exclusively via WebSocketManagerService
   # and flutter_local_notifications.
+=======
+  # ── Phase 5: Real-Time & Push ──────────────────────────────────────────────
+  web_socket_channel: ^3.0.1
+  # ── Phase 6: Production Hardening ─────────────────────────────────────────
+  crypto: ^3.0.3
+  firebase_core: ^3.6.0
+  firebase_messaging: ^15.1.3
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 
 dev_dependencies:
   flutter_test:

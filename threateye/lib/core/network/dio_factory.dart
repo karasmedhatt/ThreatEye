@@ -3,7 +3,11 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
+<<<<<<< HEAD
 import 'package:flutter/foundation.dart' show kReleaseMode, debugPrint;
+=======
+import 'package:flutter/foundation.dart' show kReleaseMode;
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 import 'package:threateye/config/constants/api_constants.dart';
 import 'package:threateye/core/network/interceptors/auth_interceptor.dart';
 
@@ -62,6 +66,7 @@ class DioFactory {
   // ── Shared base options ────────────────────────────────────────────────────
 
   static BaseOptions _baseOptions() => BaseOptions(
+<<<<<<< HEAD
     baseUrl: _resolvedBaseUrl,
     connectTimeout: const Duration(milliseconds: ApiConstants.connectTimeoutMs),
     receiveTimeout: const Duration(milliseconds: ApiConstants.receiveTimeoutMs),
@@ -72,6 +77,21 @@ class DioFactory {
     },
     responseType: ResponseType.json,
   );
+=======
+        baseUrl: _resolvedBaseUrl,
+        connectTimeout:
+            const Duration(milliseconds: ApiConstants.connectTimeoutMs),
+        receiveTimeout:
+            const Duration(milliseconds: ApiConstants.receiveTimeoutMs),
+        sendTimeout:
+            const Duration(milliseconds: ApiConstants.sendTimeoutMs),
+        headers: {
+          'Content-Type': ApiConstants.contentTypeJson,
+          'Accept':        ApiConstants.contentTypeJson,
+        },
+        responseType: ResponseType.json,
+      );
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 
   // ── Raw (no auth interceptor) ──────────────────────────────────────────────
 
@@ -120,11 +140,19 @@ class DioFactory {
         // Reject any certificate whose SHA-256 fingerprint is not pinned.
         client.badCertificateCallback =
             (X509Certificate cert, String host, int port) {
+<<<<<<< HEAD
               // Returning `false` from badCertificateCallback REJECTS the cert.
               // We always return false because we validate inside
               // onHttpClientCreate / SecurityContext instead.
               return false;
             };
+=======
+          // Returning `false` from badCertificateCallback REJECTS the cert.
+          // We always return false because we validate inside
+          // onHttpClientCreate / SecurityContext instead.
+          return false;
+        };
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 
         return client;
       },
@@ -132,17 +160,23 @@ class DioFactory {
         if (cert == null) return false;
 
         // Compute the SHA-256 fingerprint of the DER-encoded certificate.
+<<<<<<< HEAD
         final fingerprint = sha256
             .convert(cert.der)
             .bytes
             .map((b) => b.toRadixString(16).padLeft(2, '0'))
             .join();
+=======
+        final fingerprint =
+            sha256.convert(cert.der).bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
 
         return _kPinnedSha256Fingerprints.contains(fingerprint);
       },
     );
   }
 
+<<<<<<< HEAD
   static void _addLogging(Dio dio) {
     if (kReleaseMode) return;
 
@@ -155,6 +189,26 @@ class DioFactory {
         responseBody: true,
         error: true,
         logPrint: (object) => debugPrint(object.toString()),
+=======
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  /// Adds a [LogInterceptor] **only** in debug/profile builds.
+  ///
+  /// In release mode this method is a strict no-op — no tokens, request
+  /// bodies, or response payloads are ever written to stdout/logcat/Console.
+  static void _addLogging(Dio dio) {
+    if (kReleaseMode) return; // ← STRICT: zero logging in production
+
+    dio.interceptors.add(
+      LogInterceptor(
+        request:        true,
+        requestHeader:  true,
+        requestBody:    true,
+        responseHeader: false,
+        responseBody:   true,
+        error:          true,
+        logPrint: print,
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
       ),
     );
   }

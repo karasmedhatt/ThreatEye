@@ -4,6 +4,10 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   connectivity_plus
+<<<<<<< HEAD
+=======
+  firebase_core
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
   flutter_secure_storage_windows
 )
 

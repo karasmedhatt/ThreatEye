@@ -77,6 +77,7 @@ class AuthCubit extends Cubit<AuthState> {
   /// Secure, ordered memory-wipe sequence.
   ///
   /// Every step is guarded so a failure in one phase never silently blocks
+<<<<<<< HEAD
   /// the later phases. The `finally` block **guarantees** that
   /// [AuthUnauthenticated] is always emitted — even if the API call or
   /// storage wipe throws an unexpected error.
@@ -115,6 +116,37 @@ class AuthCubit extends Cubit<AuthState> {
       // the inner try blocks above.
       if (!isClosed) emit(const AuthUnauthenticated());
     }
+=======
+  /// the later phases. The device is always returned to a clean state.
+  Future<void> logout() async {
+    // ── Step 1: Pause the offline queue ─────────────────────────────────────
+    // Must happen BEFORE token wipe so a mid-flight flush cannot fire a
+    // POST with an invalidated Bearer token.
+    _offlineQueue.pause();
+
+    // ── Step 2: Disconnect WebSocket ─────────────────────────────────────────
+    // Sets intentional=true so the reconnect timer is never armed.
+    _wsManager.disconnect();
+
+    // ── Step 3: Server-side revocation + SecureStorage wipe ─────────────────
+    // LogoutUseCase → AuthRemoteDataSource.logout():
+    //   • POSTs to /v1/mobile/auth/logout (best-effort — fire & forget).
+    //   • In finally{}: calls SecureStorageService.deleteAll() to destroy
+    //     every encrypted key (access_token, refresh_token, user_role).
+    // Failure here is non-critical — we always continue.
+    await _logoutUseCase(const NoParams()).then(
+      (_) {},
+      onError: (_) {}, // swallow — wipe must always complete
+    );
+
+    // ── Step 4: Purge offline queue ──────────────────────────────────────────
+    // Queued decisions belong to this analyst — do not hand them to whoever
+    // logs in next.
+    await _offlineQueue.clear().catchError((_) {});
+
+    // ── Step 5: Emit unauthenticated → navigates to LoginPage ────────────────
+    emit(const AuthUnauthenticated());
+>>>>>>> 8d0ca86b8a80d6500e843b627a71fc382186387d
   }
 
   // ── helpers ────────────────────────────────────────────────────────────────
